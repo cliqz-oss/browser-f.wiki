@@ -1,0 +1,9 @@
+How it's work?
+
+Idea taken from Omaha project. It is possible to generate a special area in binary file (this area is part of digital certificate) and put some information into it after digital signing, so this data do not make a sign invalid. This trick used in a lot of software. On installing stage, on of step is checking this area for some information and do something useful, based on it.
+
+How it work in browser-f?
+
+1. Special plugin (DLL) for NSIS, CliqzHelper.dll. Now it have only one function, setBrand. It found tagged area, check by key does any value exist. If yes - it check does distribution file already exist. If file doesn't exist - create a new one and put information from installer into it.
+2. cliqz-helpers folder. Contain two files (from Omaha project):
+ * certificate_tag.go - adding tagged area into signed installer. Example of use:
