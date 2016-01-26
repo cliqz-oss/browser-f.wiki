@@ -8,3 +8,6 @@ How it work in browser-f?
 2. cliqz-helpers folder. Contain two files (from Omaha project):
  * certificate_tag.go - adding tagged area into signed installer. GO must be installed and GOROOT environment variable must be declared and point where GO exist. Example of use: "%GOROOT%\bin\go.exe" run certificate_tag.go -set-superfluous-cert-tag=Gact2.0Omaha -padded-length=8206 -out installer_intermediate.exe installer.exe
  * ApplyTag.exe - application for Windows, which searching for tagged area (must exist and be empty) and inject information into it.
+
+How to use?
+In our case, after installer created and signed, first need to create the tagged area, and then fill it with template. Example of use can be find in _prepare_template_installer.bat script
