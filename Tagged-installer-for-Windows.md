@@ -1,13 +1,15 @@
-How it's work?
+### How it's work?
+Idea taken from Omaha project. It is possible to create a special area in signed binary file (this area will be a part of digital certificate) and put information into it, so this data will not brake a digital sign. This trick used in a lot of software. On installing stage just read this information and do smth. useful with it.
 
-Idea taken from Omaha project. It is possible to generate a special area in binary file (this area is part of digital certificate) and put some information into it after digital signing, so this data do not make a sign invalid. This trick used in a lot of software. On installing stage, on of step is checking this area for some information and do something useful, based on it.
+### How it work in browser-f?
+Contain of two part. First one - add this tagged area into installer (binary file). Another - read this information on install stage.
 
-How it work in browser-f?
+1. cliqz-helpers folder. Contain two files (from Omaha project):
+ * certificate_tag.go certificate_tag.go - script from Omaha project (https://github.com/google/omaha/blob/master/common/certificate_tag/certificate_tag.go). Used for prepare empty tagged area in binary file with digital signature. Later this area can be filled with any usefull information (look at ApplyTag.exe). Usage: `go.exe run certificate_tag.go -set-superfluous-cert-tag=Gact2.0Omaha -padded-length=8206 -out out_name.exe input_file.exe`
 
-1. Special plugin (DLL) for NSIS, CliqzHelper.dll. Now it have only one function, setBrand. It found tagged area, check by key does any value exist. If yes - it check does distribution file already exist. If file doesn't exist - create a new one and put information from installer into it.
-2. cliqz-helpers folder. Contain two files (from Omaha project):
- * certificate_tag.go - adding tagged area into signed installer. GO must be installed and GOROOT environment variable must be declared and point where GO exist. Example of use: "%GOROOT%\bin\go.exe" run certificate_tag.go -set-superfluous-cert-tag=Gact2.0Omaha -padded-length=8206 -out installer_intermediate.exe installer.exe
- * ApplyTag.exe - application for Windows, which searching for tagged area (must exist and be empty) and inject information into it.
+ * ApplyTag.exe - this is part of Omaha project (https://github.com/google/omaha), simple console application for injecting data into binary file, which must be signed and must have special area for data injection. We are decide to use data in inject area in next format: key1=value1&key2=value2&... Usage: `ApplyTag.exe binary_for_inject.exe result_binary.exe "inject=data"`
 
-How to use?
-In our case, after installer created and signed, first need to create the tagged area, and then fill it with template. Example of use can be find in _prepare_template_installer.bat script
+2. Special DLL plugin for NSIS, CliqzHelper.dll. Now it have only one function, setBrand. Expect two parameters, install directory and key name, where from get a branding value. If branding value exist and previous file doesn't exist ($INSTALL_DIR/defaults/pref/distribution.js) this information will be saved into this file.
+ 
+### How to use?
+In our case, after installer created and signed, first create the tagged area, and then fill it with template value (brand=XXXXXXXXXX). Example of use can be find in _prepare_template_installer.bat script
