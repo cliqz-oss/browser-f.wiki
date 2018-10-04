@@ -9,3 +9,7 @@
 3. generate .pfx file
 
 `openssl pkcs12 -export -out certificate.pfx -inkey certificate.key -in certificate.crt`
+
+Useful material:
+* https://wiki.mozilla.org/Software_Update:MAR_Signing_and_Verification
+* https://wiki.mozilla.org/Software_Update:Manually_Installing_a_MAR_file
