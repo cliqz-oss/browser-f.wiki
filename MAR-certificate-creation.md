@@ -1,6 +1,6 @@
 1. create certificate and private key
 
-`openssl req -x509 -sha384 -newkey rsa:4094 -keyout certificate.key -out certificate.crt -days 1 -nodes -subj '/CN=Release Ghostery MAR signing key'`
+`openssl req -x509 -sha384 -newkey rsa:4094 -keyout certificate.key -out certificate.crt -days 1 -nodes -subj '/CN=Release Cliqz MAR signing key'`
 
 2. generate .der file
 
